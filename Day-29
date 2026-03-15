@@ -1,0 +1,86 @@
+import pandas as pd
+from sklearn.tree import DecisionTreeRegressor
+
+# Load dataset using full path
+data = pd.read_csv(r"C:\Users\yerol\OneDrive\Desktop\Preeti-Intership\day 27\car_data.csv")
+
+print(data.head())
+
+# Features
+X = data[['Year','Kms_Driven','Owner']]
+
+# Target
+y = data['Selling_Price']
+
+# Model
+model = DecisionTreeRegressor()
+model.fit(X, y)
+
+# Prediction
+prediction = model.predict([[2020,30000,0]])
+
+print("Predicted Car Price:", prediction[0])
+
+
+
+
+import pandas as pd
+from sklearn.tree import DecisionTreeRegressor
+
+# Load dataset
+data = pd.read_csv("car data.csv")
+
+# Features
+X = data[['Year', 'Present_Price', 'Kms_Driven']]
+
+# Target
+y = data['Selling_Price']
+
+# Model
+model = DecisionTreeRegressor(max_depth=3)
+
+# Train model
+model.fit(X, y)
+
+# New car data for prediction
+new_car = pd.DataFrame([[2020, 5.0, 30000]],
+                       columns=['Year', 'Present_Price', 'Kms_Driven'])
+
+# Predict price
+prediction = model.predict(new_car)
+
+print("Predicted Car Selling Price:", prediction[0])
+
+
+import pandas as pd
+from sklearn.tree import DecisionTreeClassifier
+
+# Load dataset
+data = pd.read_csv("diabetes.csv")
+
+# Show columns
+print("Columns:", data.columns)
+
+# Features (Input)
+X = data[['Glucose', 'BMI', 'Age']]
+
+# Target (Output)
+y = data['Outcome']
+
+# Create model
+model = DecisionTreeClassifier(max_depth=3)
+
+# Train model
+model.fit(X, y)
+
+# New patient data (example)
+new_patient = pd.DataFrame([[120, 28.5, 35]], columns=['Glucose', 'BMI', 'Age'])
+
+# Predict
+prediction = model.predict(new_patient)
+
+# Result
+if prediction[0] == 1:
+    print("Result: Diabetic")
+else:
+    print("Result: Not Diabetic")
